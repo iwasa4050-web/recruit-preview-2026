@@ -500,3 +500,8 @@ textarea.p-recruit__input { max-width: 680px; height: 160px; resize: vertical; }
 .p-recruit__bullets { list-style: none; margin: 0 0 6px; padding: 0; }
 .p-recruit__bullets li { position: relative; padding-left: 1.1em; }
 .p-recruit__bullets li::before { content: ""; position: absolute; left: 0; top: .8em; width: 6px; height: 6px; border-radius: 50%; background: #5D5FAC; }
+
+/* スマホで1行に収める（画面幅に合わせて文字を少し小さくする） */
+@media (max-width: 767px) {
+  .p-recruit__oneLineSp { white-space: nowrap; font-size: min(13px, 3.4vw); }
+}
