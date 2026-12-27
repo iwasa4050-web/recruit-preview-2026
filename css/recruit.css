@@ -1,0 +1,502 @@
+/* =========================================================
+   採用情報ページ  p-recruit
+   既存 base.css / common.css / page.css の後に読み込む
+   対象: recruit.html / recruit_hall.html / recruit_flower.html
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   0. ヘッダーの「採用情報」ボタン
+   全ページのヘッダーに置く場合は、このブロックを common.css の末尾にも追加する
+   --------------------------------------------------------- */
+.c-nav__item--recruit { margin-left: 20px; }
+.c-nav__recruit { display: inline-flex; align-items: center; justify-content: center; height: 46px; padding: 0 24px;
+  border: 2px solid #5D5FAC; border-radius: 60px; background: #fff; color: #5D5FAC;
+  font-size: 16px; font-weight: 600; line-height: 1; white-space: nowrap; transition: all .4s ease;
+  /* 既存メニューの文字は上に下線用の余白があり中心より下に出るので、同じ高さまで下げる */
+  position: relative; top: 8.5px; }
+.c-nav__recruit:hover, .c-nav__recruit.is-current { opacity: 1; background: #5D5FAC; color: #fff; }
+@media (max-width: 1550px) {
+  .c-nav__item--recruit { margin-left: 10px; }
+  .c-nav__recruit { height: 40px; padding: 0 16px; font-size: 14px; top: 7.5px; }
+}
+/* 1201〜1400px はメニューが窮屈になるので、余白を少し詰める */
+@media (min-width: 1201px) and (max-width: 1400px) {
+  .c-header__inner { padding-left: 25px; }
+  .c-nav__menu { padding-left: 15px; }
+  .c-nav__link { padding: 4px 9px 0; }
+  .c-nav__item--recruit { margin-left: 6px; }
+  .c-nav__recruit { padding: 0 13px; }
+  .c-nav__phone { margin-left: 16px; padding-left: 24px; padding-right: 24px; }
+}
+/* お供えものをタブに出して7項目になったので、1551〜1850px で文字が1文字ずつ折り返さないよう詰める */
+.c-nav__link, .c-nav__phone .--phone { white-space: nowrap; }
+@media (min-width: 1551px) and (max-width: 1850px) {
+  .c-nav__menu { padding-left: 35px; }
+  .c-nav__link { font-size: 17px; padding: 6px 14px 0; }
+  .c-nav__item--recruit { margin-left: 10px; }
+  .c-nav__phone { margin-left: 30px; padding-left: 36px; padding-right: 36px; }
+}
+@media (max-width: 1200px) {
+  .c-nav__item--recruit { margin: 18px 0 0 !important; }
+  .c-nav__recruit { height: 48px; padding: 0 40px; font-size: 15px; top: 0; }
+}
+
+/* ---------------------------------------------------------
+   1. ページ共通
+   --------------------------------------------------------- */
+.p-recruit .bg-violet::before { top: -6%; right: -150%; }
+.p-recruit { padding-bottom: 120px; }
+/* 採用ページではフッターの「資料請求」ボックスと「事前相談」バナーを出さない。
+   既存フッターはボックスがある前提の固定高さ・マイナス余白なので打ち消す */
+.p-recruit + .c-footer .c-footer__top { height: auto; min-height: 0; padding-top: 100px; padding-bottom: 0; }
+.p-recruit + .c-footer .c-footer__logo { margin-top: 0; }
+
+.p-recruit__text { max-width: 800px; margin-left: auto; margin-right: auto; font-size: 16px; line-height: 2; }
+.p-recruit__sub { display: block; margin-top: 12px; font-family: "Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,sans-serif; font-size: 15px; color: #B55C62; letter-spacing: 1px; line-height: 1.4; }
+
+/* 確認待ちの目印（公開前にすべて外す。まとめて隠すなら display:none に） */
+.p-recruit__todo { display: inline-block; margin-left: 8px; padding: 0 10px; border-radius: 10px; background: #B55C62; color: #fff;
+  font-family: "Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,sans-serif; font-size: 11px; font-weight: bold; line-height: 20px; letter-spacing: 1px; vertical-align: middle; white-space: nowrap; }
+/* .c-title span は display:block なので、見出し内の目印だけ戻す */
+.c-title span.p-recruit__todo { display: inline-block; }
+.p-recruit__todoNote { max-width: 1000px; margin-left: auto; margin-right: auto; border: 2px solid #B55C62; color: #B55C62; border-radius: 20px;
+  padding: 12px 20px; font-size: 13px; text-align: center; background: #fff; line-height: 1.7; }
+
+/* ---------------------------------------------------------
+   2. ボタン
+   --------------------------------------------------------- */
+.p-recruit__cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px 30px; }
+.p-recruit__btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; width: 360px; max-width: 100%; height: 78px;
+  border-radius: 60px; font-size: 18px; font-weight: 600; line-height: 1.3; box-shadow: 0 3px 6px rgba(0,0,0,.16); transition: all .4s ease; }
+.p-recruit__btn--main { background: #5D5FAC; color: #fff; border: 2px solid #5D5FAC; }
+.p-recruit__btn--main::before { content: ""; width: 18px; height: 18px; background: url(../images/common/ic-arrR-w.png) center / contain no-repeat; }
+.p-recruit__btn--main:hover { opacity: 1; background: #8082D5; border-color: #8082D5; }
+.p-recruit__btn--tel { background: #fff; color: #5D5FAC; border: 2px solid #5D5FAC; flex-direction: column; gap: 4px; }
+.p-recruit__btn--tel small { font-size: 12px; color: #666; font-weight: bold; }
+.p-recruit__btn--tel span { font-family: YuMincho; font-size: 24px; letter-spacing: 1px; }
+.p-recruit__btn--tel:hover { opacity: 1; background: #f5f5fa; }
+
+/* ---------------------------------------------------------
+   3. 求人案内（recruit.html）: 職場を選ぶカード
+   --------------------------------------------------------- */
+.p-recruit__entries { display: flex; flex-wrap: wrap; gap: 40px 4%; max-width: 1100px; margin-left: auto; margin-right: auto; }
+.p-recruit__entry { width: 48%; display: flex; flex-direction: column; background: #fff; border-radius: 30px; box-shadow: 0 3px 6px rgba(0,0,0,.16); overflow: hidden; transition: all .4s ease; }
+.p-recruit__entry:hover { opacity: 1; box-shadow: 0 8px 20px rgba(93,95,172,.28); }
+.p-recruit__entryImg { aspect-ratio: 3 / 2; overflow: hidden; }
+.p-recruit__entryImg img { width: 100%; height: 100%; object-fit: cover; display: block; transition: all .4s ease; }
+.p-recruit__entry:hover .p-recruit__entryImg img { transform: scale(1.1); }
+.p-recruit__entryBody { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 30px 30px 40px; text-align: center; }
+.p-recruit__entryLabel { display: inline-block; padding: 0 18px; border-radius: 60px; background: rgba(93,95,172,.1); color: #5D5FAC; font-size: 13px; line-height: 28px; letter-spacing: 1px; }
+.p-recruit__entryName { margin-top: 14px; font-family: YuMincho; font-size: 28px; line-height: 1.3; }
+.p-recruit__entryJob { margin-top: 6px; font-size: 16px; color: #5D5FAC; }
+.p-recruit__entryText { margin-top: 16px; font-size: 15px; line-height: 1.9; text-align: left; }
+.p-recruit__chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; margin-top: 18px; }
+.p-recruit__chips li { padding: 0 14px; border: 1px solid #ccc; border-radius: 60px; font-size: 13px; line-height: 30px; background: #fff; }
+.p-recruit__entry .c-btn { margin-top: auto; }
+.p-recruit__entryBtnWrap { margin-top: auto; padding-top: 26px; }
+.p-recruit__entry:hover .c-btn1 { background: #5D5FAC; color: #fff; }
+.p-recruit__entry:hover .c-btn1::before { background-image: url(../images/common/ic-arrR-w.png); }
+
+/* 理念の引用 */
+.p-recruit__quote { max-width: 1000px; margin-left: auto; margin-right: auto; padding: 45px 50px; background: #fff; border-radius: 30px; box-shadow: 0 3px 6px rgba(0,0,0,.16); text-align: center; }
+.p-recruit__quote small { display: block; font-size: 13px; color: #5D5FAC; letter-spacing: 1px; }
+.p-recruit__quote strong { display: block; margin-top: 12px; font-family: YuMincho; font-size: 24px; line-height: 1.7; }
+.p-recruit__quote p { margin-top: 18px; font-size: 15px; line-height: 2; }
+
+/* ---------------------------------------------------------
+   4. 条件のタイル（ひと目で分かる数字）
+   --------------------------------------------------------- */
+.p-recruit__points { display: flex; flex-wrap: wrap; gap: 20px 2%; max-width: 1000px; margin-left: auto; margin-right: auto; }
+.p-recruit__point { width: 23.5%; padding: 22px 10px 24px; background: #fff; border-radius: 30px; box-shadow: 0 3px 6px rgba(0,0,0,.16); text-align: center; }
+.p-recruit__points--3 .p-recruit__point { width: 32%; }
+.p-recruit__pointLabel { font-size: 13px; color: #666; line-height: 1.4; }
+.p-recruit__pointValue { margin-top: 8px; font-family: YuMincho; font-size: 30px; color: #5D5FAC; line-height: 1.25; }
+.p-recruit__pointValue small { font-size: 15px; margin-left: 2px; }
+.p-recruit__pointValue--sm { font-size: 22px; line-height: 1.5; }
+.p-recruit__pointNote { margin-top: 6px; font-size: 12px; color: #666; line-height: 1.5; }
+
+/* ---------------------------------------------------------
+   5. ヒーロー写真 / 写真＋文章
+   --------------------------------------------------------- */
+.p-recruit__hero { max-width: 1200px; margin-left: auto; margin-right: auto; padding: 0 20px; }
+.p-recruit__hero figure { aspect-ratio: 1200 / 520; border-radius: 30px; overflow: hidden; box-shadow: 0 3px 6px rgba(0,0,0,.16); }
+.p-recruit__hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.p-recruit__media { display: flex; align-items: center; gap: 30px 5%; max-width: 1100px; margin-left: auto; margin-right: auto; }
+.p-recruit__mediaImg { width: 47%; flex-shrink: 0; }
+.p-recruit__mediaImg figure { aspect-ratio: 3 / 2; border-radius: 30px; overflow: hidden; box-shadow: 0 3px 6px rgba(0,0,0,.16); }
+.p-recruit__mediaImg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.p-recruit__mediaBody { flex: 1; }
+.p-recruit__mediaBody h3 { font-family: YuMincho; font-size: 26px; line-height: 1.6; }
+.p-recruit__mediaBody p { margin-top: 18px; font-size: 16px; line-height: 2; }
+.p-recruit__media--reverse { flex-direction: row-reverse; }
+
+/* ---------------------------------------------------------
+   6. 仕事内容カード
+   --------------------------------------------------------- */
+.p-recruit__jobs { display: flex; flex-wrap: wrap; gap: 30px 3%; max-width: 1000px; margin-left: auto; margin-right: auto; }
+.p-recruit__job { position: relative; width: 48.5%; padding: 34px 34px 34px 100px; background: #fff; border-radius: 30px; box-shadow: 0 3px 6px rgba(0,0,0,.16); }
+.p-recruit__jobNo { position: absolute; left: 30px; top: 32px; width: 50px; height: 50px; border-radius: 50%; background: #5D5FAC; color: #fff;
+  font-family: YuMincho; font-size: 20px; display: flex; align-items: center; justify-content: center; line-height: 1; }
+.p-recruit__job h3 { font-family: YuMincho; font-size: 22px; line-height: 1.5; }
+.p-recruit__job p { margin-top: 8px; font-size: 15px; line-height: 1.9; }
+
+/* ---------------------------------------------------------
+   7. 1日の流れ
+   --------------------------------------------------------- */
+.p-recruit__days { display: flex; flex-wrap: wrap; gap: 30px 3%; max-width: 1000px; margin-left: auto; margin-right: auto; }
+.p-recruit__day { width: 48.5%; background: #fff; border-radius: 30px; box-shadow: 0 3px 6px rgba(0,0,0,.16); overflow: hidden; }
+.p-recruit__dayHead { padding: 18px 20px; background: linear-gradient(90deg, #5D5FAC 0%, #8082D5 100%); color: #fff; text-align: center; }
+.p-recruit__dayHead small { display: block; font-size: 13px; letter-spacing: 1px; }
+.p-recruit__dayHead strong { display: block; font-family: YuMincho; font-size: 26px; line-height: 1.4; }
+.p-recruit__dayList { padding: 26px 30px 30px; }
+.p-recruit__dayList li { position: relative; display: flex; gap: 18px; padding: 0 0 22px 22px; }
+.p-recruit__dayList li::before { content: ""; position: absolute; left: 0; top: 9px; width: 10px; height: 10px; border-radius: 50%; background: #5D5FAC; }
+.p-recruit__dayList li::after { content: ""; position: absolute; left: 4px; top: 22px; bottom: -6px; width: 2px; background: rgba(93,95,172,.25); }
+.p-recruit__dayList li:last-child { padding-bottom: 0; }
+.p-recruit__dayList li:last-child::after { display: none; }
+.p-recruit__dayList time { width: 56px; flex-shrink: 0; font-family: YuMincho; font-size: 18px; color: #5D5FAC; line-height: 1.6; }
+.p-recruit__dayList p { font-size: 15px; line-height: 1.9; }
+
+/* ---------------------------------------------------------
+   8. よくある不安（Q&A）
+   --------------------------------------------------------- */
+.p-recruit__faq { max-width: 1000px; margin-left: auto; margin-right: auto; }
+.p-recruit__faqItem { padding: 30px 40px; background: #fff; border-radius: 30px; box-shadow: 0 3px 6px rgba(0,0,0,.16); }
+.p-recruit__faqItem + .p-recruit__faqItem { margin-top: 20px; }
+.p-recruit__faqItem dt, .p-recruit__faqItem dd { position: relative; padding-left: 56px; }
+.p-recruit__faqItem dt { font-family: YuMincho; font-size: 20px; line-height: 1.7; min-height: 38px; }
+.p-recruit__faqItem dd { margin-top: 14px; font-size: 15px; line-height: 2; font-weight: normal; min-height: 38px; }
+.p-recruit__faqItem dt::before, .p-recruit__faqItem dd::before { position: absolute; left: 0; top: -1px; width: 38px; height: 38px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-family: YuMincho; font-size: 18px; font-weight: bold; line-height: 1; }
+.p-recruit__faqItem dt::before { content: "Q"; background: #5D5FAC; color: #fff; }
+.p-recruit__faqItem dd::before { content: "A"; background: #fff; color: #B55C62; border: 2px solid #B55C62; }
+
+/* ---------------------------------------------------------
+   9. ステップ（研修の流れ / 応募の流れ）
+   --------------------------------------------------------- */
+.p-recruit__steps { display: flex; flex-wrap: wrap; gap: 30px 2%; max-width: 1000px; margin-left: auto; margin-right: auto; }
+.p-recruit__step { position: relative; width: 23.5%; padding: 30px 20px 28px; background: #fff; border-radius: 30px; box-shadow: 0 3px 6px rgba(0,0,0,.16); text-align: center; }
+.p-recruit__steps--3 .p-recruit__step { width: 32%; }
+.p-recruit__step + .p-recruit__step::before { content: ""; position: absolute; left: -9%; top: 50%; width: 14px; height: 14px; margin-top: -7px;
+  border-top: 2px solid #5D5FAC; border-right: 2px solid #5D5FAC; transform: rotate(45deg); }
+.p-recruit__steps--3 .p-recruit__step + .p-recruit__step::before { left: -6%; }
+.p-recruit__stepLabel { display: inline-block; padding: 0 16px; border-radius: 60px; background: #5D5FAC; color: #fff; font-size: 13px; line-height: 28px; letter-spacing: 1px; }
+.p-recruit__step h3 { margin-top: 14px; font-family: YuMincho; font-size: 20px; line-height: 1.5; }
+.p-recruit__step p { margin-top: 10px; font-size: 14px; line-height: 1.9; text-align: left; font-weight: normal; }
+
+/* ---------------------------------------------------------
+   10. 一緒に働く人
+   --------------------------------------------------------- */
+.p-recruit__message { display: flex; gap: 30px 50px; max-width: 1000px; margin-left: auto; margin-right: auto; padding: 45px 50px; background: #fff; border-radius: 30px; box-shadow: 0 3px 6px rgba(0,0,0,.16); }
+.p-recruit__photo { width: 200px; flex-shrink: 0; }
+.p-recruit__photoBox { aspect-ratio: 4 / 5; border-radius: 30px; background: #f5f5fa; border: 2px dashed rgba(93,95,172,.4); color: #5D5FAC;
+  display: flex; align-items: center; justify-content: center; text-align: center; font-size: 12px; line-height: 1.7; }
+.p-recruit__messageBody { flex: 1; }
+.p-recruit__messageBody h3 { font-family: YuMincho; font-size: 24px; line-height: 1.6; }
+.p-recruit__messageBody p { margin-top: 16px; font-size: 15px; line-height: 2; font-weight: normal; }
+.p-recruit__sign { text-align: right; font-weight: bold !important; }
+.p-recruit__sign span { font-family: YuMincho; font-size: 20px; margin-left: 12px; }
+
+.p-recruit__voices { display: flex; flex-wrap: wrap; gap: 30px 3%; max-width: 1000px; margin-left: auto; margin-right: auto; }
+.p-recruit__voice { width: 48.5%; display: flex; gap: 22px; padding: 30px; background: #fff; border-radius: 30px; box-shadow: 0 3px 6px rgba(0,0,0,.16); }
+.p-recruit__voice .p-recruit__photo { width: 96px; }
+.p-recruit__voice .p-recruit__photoBox { aspect-ratio: 1 / 1; border-radius: 50%; font-size: 11px; }
+.p-recruit__voiceBody h3 { font-family: YuMincho; font-size: 18px; line-height: 1.6; }
+.p-recruit__voiceBody p { margin-top: 8px; font-size: 14px; line-height: 1.9; font-weight: normal; }
+.p-recruit__voiceBody small { display: block; margin-top: 10px; font-size: 12px; color: #5D5FAC; }
+
+/* ---------------------------------------------------------
+   11. 募集要項
+   --------------------------------------------------------- */
+.p-recruit__spec { max-width: 1000px; margin-left: auto; margin-right: auto; background: #fff; border-radius: 30px; box-shadow: 0 3px 6px rgba(0,0,0,.16); padding: 20px 50px 30px; }
+.p-recruit__spec dl { display: flex; border-bottom: 1px solid #ccc; }
+.p-recruit__spec dl:last-child { border-bottom: 0; }
+.p-recruit__spec dt { width: 200px; flex-shrink: 0; padding: 22px 20px 20px 0; font-size: 15px; color: #5D5FAC; line-height: 1.9; }
+.p-recruit__spec dd { flex: 1; padding: 22px 0 20px; font-size: 15px; line-height: 1.9; }
+.p-recruit__spec dd small { display: block; font-size: 13px; color: #666; font-weight: normal; }
+
+/* ---------------------------------------------------------
+   12. 応募フォーム
+   --------------------------------------------------------- */
+.p-recruit__form { max-width: 1000px; margin: 0 auto; }
+.p-recruit__table { width: 100%; border-collapse: collapse; }
+.p-recruit__table tr { border-bottom: 1px solid #ccc; }
+.p-recruit__table tr:first-child { border-top: 1px solid #ccc; }
+.p-recruit__table th { width: 30%; padding: 28px 20px 24px 90px; text-align: left; vertical-align: top; font-size: 15px; letter-spacing: 1px; position: relative; line-height: 1.6; }
+.p-recruit__table td { padding: 25px 0 22px 20px; font-size: 15px; }
+.p-recruit__req, .p-recruit__opt { position: absolute; left: 20px; top: 27px; width: 46px; font-size: 11px; line-height: 26px; text-align: center; border-radius: 10px; color: #fff; background: #DF1B1B; letter-spacing: 1px; }
+.p-recruit__opt { background: #ccc; }
+.p-recruit__input { width: 100%; max-width: 500px; padding: 17px 20px; background: #f8f8f8; border: 2px solid #f8f8f8; border-radius: 10px;
+  font: inherit; font-size: 14px; font-weight: bold; letter-spacing: 1px; color: #111; transition: all .2s ease; }
+.p-recruit__input::placeholder { color: #aaa; font-weight: normal; }
+.p-recruit__input:focus { outline: none; border-color: #5D5FAC; background: #fff; }
+.p-recruit__input--m { max-width: 360px; }
+textarea.p-recruit__input { max-width: 680px; height: 160px; resize: vertical; }
+.p-recruit__input.is-error { border-color: #DF1B1B; background: #fff; }
+.p-recruit__note { font-size: 13px; color: #666; margin-top: 8px; line-height: 1.7; font-weight: normal; }
+.p-recruit__error { display: none; font-size: 13px; color: #DF1B1B; margin-top: 8px; line-height: 1.7; }
+.p-recruit__error.is-show { display: block; }
+.p-recruit__choices { display: flex; flex-wrap: wrap; gap: 12px 36px; padding-top: 4px; }
+.p-recruit__radio, .p-recruit__check { position: relative; }
+.p-recruit__radio input, .p-recruit__check input { position: absolute; opacity: 0; width: 0; height: 0; }
+.p-recruit__radio label, .p-recruit__check label { position: relative; display: inline-block; padding-left: 32px; line-height: 22px; cursor: pointer; font-size: 15px; }
+.p-recruit__radio label::before, .p-recruit__check label::before { content: ""; position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%; background: #f8f8f8; border: 1px solid #ccc; transition: all .2s ease; }
+.p-recruit__check label::before { border-radius: 5px; }
+.p-recruit__radio input:checked + label::before, .p-recruit__check input:checked + label::before { border-color: #5D5FAC; background: #fff; }
+.p-recruit__radio input:checked + label::after { content: ""; position: absolute; left: 5px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: #5D5FAC; }
+.p-recruit__check input:checked + label::after { content: ""; position: absolute; left: 7px; top: 4px; width: 5px; height: 10px; border: solid #5D5FAC; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.p-recruit__radio input:focus-visible + label::before, .p-recruit__check input:focus-visible + label::before { outline: 2px solid #5D5FAC; outline-offset: 2px; }
+.p-recruit__consent { text-align: center; }
+.p-recruit__submit { display: block; width: 800px; max-width: 100%; margin: 0 auto; padding: 30px 10px; background: #5D5FAC; color: #fff;
+  font: inherit; font-size: 26px; font-weight: bold; border: 0; border-radius: 100px; cursor: pointer; box-shadow: 0 3px 6px rgba(0,0,0,.16); transition: all .4s ease; letter-spacing: 1px; }
+.p-recruit__submit:hover { background: #8082D5; }
+.p-recruit__result { display: none; max-width: 800px; margin: 30px auto 0; padding: 22px 30px; border-radius: 30px; background: rgba(93,95,172,.1); color: #5D5FAC; text-align: center; font-size: 15px; line-height: 1.9; }
+.p-recruit__result.is-show { display: block; }
+
+/* 電話応募のボックス */
+.p-recruit__telBox { max-width: 1000px; margin-left: auto; margin-right: auto; padding: 40px; border-radius: 30px; background: linear-gradient(90deg, #5D5FAC 0%, #8082D5 100%); color: #fff; text-align: center; }
+.p-recruit__telBox h3 { font-family: YuMincho; font-size: 22px; line-height: 1.5; }
+.p-recruit__telBox a { display: inline-block; margin-top: 10px; padding-left: 46px; font-family: YuMincho; font-size: 40px; color: #DCCA23; line-height: 1.2; letter-spacing: 1px;
+  background: url(../images/common/ic-phone-y.png) left center / 34px 34px no-repeat; }
+.p-recruit__telBox a:hover { opacity: .8; }
+.p-recruit__telBox p { margin-top: 10px; font-size: 14px; line-height: 1.8; }
+
+/* もう一方の募集への案内 */
+.p-recruit__other { max-width: 1000px; margin-left: auto; margin-right: auto; background: #fff; border-radius: 30px; box-shadow: 0 3px 6px rgba(0,0,0,.16); padding: 40px; text-align: center; }
+.p-recruit__other h3 { font-family: YuMincho; font-size: 22px; line-height: 1.5; }
+.p-recruit__other p { margin-top: 10px; font-size: 15px; line-height: 1.9; }
+.p-recruit__otherBtns { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px 30px; margin-top: 24px; }
+
+/* SP: 画面下の応募バー（求人ページのみ） */
+.p-recruit__fixed { display: none; }
+
+/* ---------------------------------------------------------
+   Responsive
+   --------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .p-recruit__point { width: 49%; }
+  .p-recruit__points--3 .p-recruit__point { width: 32%; }
+  .p-recruit__step { width: 49%; }
+  .p-recruit__steps--3 .p-recruit__step { width: 32%; }
+  .p-recruit__step + .p-recruit__step::before { display: none; }
+  .p-recruit__steps--3 .p-recruit__step + .p-recruit__step::before { display: block; }
+  .p-recruit__table th { padding-left: 80px; }
+  .p-recruit__job { padding: 30px 26px 30px 90px; }
+  .p-recruit__jobNo { left: 24px; top: 28px; }
+}
+@media (max-width: 768px) {
+  .p-recruit { padding-bottom: 60px; }
+  .p-recruit + .c-footer .c-scrolldown { bottom: 20px; }
+  .p-recruit--job + .c-footer .c-scrolldown { bottom: 84px; }
+  .p-recruit + .c-footer .c-footer__top { padding-top: 50px; padding-bottom: 40px; }
+  .p-recruit--job + .c-footer .c-footer__bottom { padding-bottom: 70px; }
+
+  .p-recruit__text { font-size: 13px; line-height: 2; }
+  .p-recruit__sub { font-size: 12px; margin-top: 8px; }
+  .p-recruit__todoNote { font-size: 11px; padding: 10px 14px; text-align: left; }
+
+  .p-recruit__btn { width: 100%; height: 56px; font-size: 14px; }
+  .p-recruit__btn--main::before { width: 13px; height: 13px; }
+  .p-recruit__btn--tel { height: 62px; }
+  .p-recruit__btn--tel span { font-size: 20px; }
+  .p-recruit__btn--tel small { font-size: 10px; }
+
+  .p-recruit__entries { gap: 24px; }
+  .p-recruit__entry { width: 100%; border-radius: 20px; }
+  .p-recruit__entryBody { padding: 20px 20px 28px; }
+  .p-recruit__entryName { font-size: 21px; margin-top: 10px; }
+  .p-recruit__entryJob { font-size: 13px; }
+  .p-recruit__entryText { font-size: 13px; margin-top: 12px; }
+  .p-recruit__entryLabel { font-size: 11px; line-height: 24px; }
+  .p-recruit__chips li { font-size: 11px; line-height: 26px; padding: 0 10px; }
+  .p-recruit__entryBtnWrap { padding-top: 18px; }
+
+  .p-recruit__quote { padding: 26px 20px; border-radius: 20px; }
+  .p-recruit__quote strong { font-size: 16px; }
+  .p-recruit__quote p { font-size: 13px; text-align: left; }
+  .p-recruit__quote small { font-size: 11px; }
+
+  .p-recruit__points { gap: 12px 4%; }
+  .p-recruit__point { width: 48%; padding: 16px 6px 18px; border-radius: 20px; }
+  .p-recruit__points--3 .p-recruit__point { width: 100%; }
+  .p-recruit__pointLabel { font-size: 11px; }
+  .p-recruit__pointValue { font-size: 21px; margin-top: 4px; }
+  .p-recruit__pointValue small { font-size: 12px; }
+  .p-recruit__pointValue--sm { font-size: 16px; }
+  .p-recruit__pointNote { font-size: 10px; }
+
+  .p-recruit__hero figure { aspect-ratio: 3 / 2; border-radius: 20px; }
+  .p-recruit__media, .p-recruit__media--reverse { flex-direction: column; }
+  .p-recruit__mediaImg { width: 100%; }
+  .p-recruit__mediaImg figure { border-radius: 20px; }
+  .p-recruit__mediaBody h3 { font-size: 17px; }
+  .p-recruit__mediaBody p { font-size: 13px; margin-top: 12px; }
+
+  .p-recruit__jobs, .p-recruit__days, .p-recruit__voices { gap: 16px; }
+  .p-recruit__job { width: 100%; padding: 20px 18px 20px 70px; border-radius: 20px; }
+  .p-recruit__jobNo { left: 16px; top: 20px; width: 40px; height: 40px; font-size: 16px; }
+  .p-recruit__job h3 { font-size: 17px; }
+  .p-recruit__job p { font-size: 13px; margin-top: 4px; }
+
+  .p-recruit__day { width: 100%; border-radius: 20px; }
+  .p-recruit__dayHead { padding: 12px 16px; }
+  .p-recruit__dayHead small { font-size: 11px; }
+  .p-recruit__dayHead strong { font-size: 19px; }
+  .p-recruit__dayList { padding: 20px 18px 22px; }
+  .p-recruit__dayList li { gap: 12px; padding-bottom: 16px; }
+  .p-recruit__dayList time { width: 46px; font-size: 15px; }
+  .p-recruit__dayList p { font-size: 13px; }
+  .p-recruit__dayList li::before { top: 7px; }
+  .p-recruit__dayList li::after { top: 20px; }
+
+  .p-recruit__faqItem { padding: 20px 18px; border-radius: 20px; }
+  .p-recruit__faqItem + .p-recruit__faqItem { margin-top: 14px; }
+  .p-recruit__faqItem dt, .p-recruit__faqItem dd { padding-left: 42px; min-height: 30px; }
+  .p-recruit__faqItem dt { font-size: 15px; }
+  .p-recruit__faqItem dd { font-size: 13px; margin-top: 10px; }
+  .p-recruit__faqItem dt::before, .p-recruit__faqItem dd::before { width: 30px; height: 30px; font-size: 14px; top: -2px; }
+
+  .p-recruit__steps { gap: 30px; }
+  .p-recruit__step, .p-recruit__steps--3 .p-recruit__step { width: 100%; padding: 22px 20px; border-radius: 20px; }
+  .p-recruit__step + .p-recruit__step::before, .p-recruit__steps--3 .p-recruit__step + .p-recruit__step::before { display: block; left: 50%; top: -22px; margin: 0 0 0 -6px; width: 12px; height: 12px; transform: rotate(135deg); }
+  .p-recruit__step h3 { font-size: 17px; margin-top: 10px; }
+  .p-recruit__step p { font-size: 13px; margin-top: 6px; }
+  .p-recruit__stepLabel { font-size: 11px; line-height: 24px; }
+
+  .p-recruit__message { flex-direction: column; align-items: center; padding: 26px 20px; border-radius: 20px; }
+  .p-recruit__photo { width: 140px; }
+  .p-recruit__photoBox { border-radius: 20px; }
+  .p-recruit__messageBody h3 { font-size: 17px; text-align: center; }
+  .p-recruit__messageBody p { font-size: 13px; margin-top: 12px; }
+  .p-recruit__sign span { font-size: 16px; }
+  .p-recruit__voice { width: 100%; padding: 20px 18px; gap: 14px; border-radius: 20px; }
+  .p-recruit__voice .p-recruit__photo { width: 64px; }
+  .p-recruit__voice .p-recruit__photoBox { font-size: 9px; }
+  .p-recruit__voiceBody h3 { font-size: 15px; }
+  .p-recruit__voiceBody p { font-size: 13px; }
+
+  .p-recruit__spec { padding: 8px 20px 14px; border-radius: 20px; }
+  .p-recruit__spec dl { flex-direction: column; padding: 14px 0; }
+  .p-recruit__spec dt { width: auto; padding: 0; font-size: 12px; }
+  .p-recruit__spec dd { padding: 2px 0 0; font-size: 13px; }
+  .p-recruit__spec dd small { font-size: 11px; }
+
+  .p-recruit__table, .p-recruit__table tbody, .p-recruit__table tr, .p-recruit__table th, .p-recruit__table td { display: block; width: 100%; }
+  .p-recruit__table th { padding: 18px 0 8px; font-size: 14px; }
+  .p-recruit__table td { padding: 0 0 18px; font-size: 13px; }
+  .p-recruit__req, .p-recruit__opt { position: static; display: inline-block; margin-right: 10px; vertical-align: middle; width: 40px; line-height: 22px; font-size: 10px; }
+  .p-recruit__input { max-width: 100%; padding: 14px 16px; font-size: 16px; }
+  .p-recruit__radio label, .p-recruit__check label { font-size: 13px; }
+  .p-recruit__choices { gap: 12px 24px; }
+  .p-recruit__submit { font-size: 18px; padding: 20px 10px; }
+  .p-recruit__result { font-size: 13px; padding: 16px 18px; border-radius: 20px; }
+
+  .p-recruit__telBox { padding: 26px 16px; border-radius: 20px; }
+  .p-recruit__telBox h3 { font-size: 16px; }
+  .p-recruit__telBox a { font-size: 30px; padding-left: 36px; background-size: 26px 26px; }
+  .p-recruit__telBox p { font-size: 12px; }
+  .p-recruit__other { padding: 26px 20px; border-radius: 20px; }
+  .p-recruit__other h3 { font-size: 16px; }
+  .p-recruit__other p { font-size: 13px; }
+  .p-recruit__otherBtns .c-btn1 { width: 100%; max-width: 280px; }
+
+  .p-recruit__fixed { position: fixed; left: 0; bottom: 0; z-index: 9; display: flex; width: 100%; height: 64px; background: #fff; box-shadow: 0 -3px 6px rgba(0,0,0,.16); }
+  .p-recruit__fixed a { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; font-weight: bold; line-height: 1.2; }
+  .p-recruit__fixed a:hover { opacity: 1; }
+  .p-recruit__fixed .--entry { background: #5D5FAC; color: #fff; }
+  .p-recruit__fixed .--entry::before { content: ""; width: 13px; height: 13px; background: url(../images/common/ic-arrR-w.png) center / contain no-repeat; }
+  .p-recruit__fixed .--tel { color: #5D5FAC; }
+  .p-recruit__fixed .--tel::before { content: ""; width: 18px; height: 18px; background: #5D5FAC; -webkit-mask: url(../images/common/ic-phone-w.png) center / contain no-repeat; mask: url(../images/common/ic-phone-w.png) center / contain no-repeat; }
+}
+
+/* 募集要項：給与・手当の内訳 */
+.p-recruit__specList { list-style: none; margin: 8px 0 6px; padding: 12px 18px; background: #F5F5FA; border-radius: 10px; }
+.p-recruit__specList li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 4px; font-size: 14px; line-height: 1.9; }
+.p-recruit__specList li > span:first-child { flex: 0 0 11em; color: #5D5FAC; }
+@media (max-width: 767px) {
+  .p-recruit__specList { padding: 10px 12px; }
+  .p-recruit__specList li { display: block; font-size: 12px; margin-bottom: 4px; }
+  .p-recruit__specList li > span:first-child { display: block; font-size: 11px; }
+}
+
+/* 代表メッセージ：写真なし（文章のみ） */
+.p-recruit__message--text { padding: 50px 80px; }
+@media (max-width: 767px) { .p-recruit__message--text { padding: 26px 20px; } }
+
+/* 1日の流れ：1つだけのとき（生花店） */
+.p-recruit__days--single { max-width: 640px; }
+.p-recruit__days--single .p-recruit__day { width: 100%; }
+
+/* 生花店：こんな方へ（願い・心配の吹き出し） */
+.p-recruit__bubbles { display: flex; justify-content: center; gap: 24px; max-width: 1000px; margin-left: auto; margin-right: auto; }
+.p-recruit__bubbles li { position: relative; flex: 1 1 0; max-width: 300px; padding: 26px 20px; background: #EEEEF8; border-radius: 24px; font-family: YuMincho; font-size: 19px; line-height: 1.7; text-align: center; color: #3E3F7A; }
+.p-recruit__bubbles--worry li { background: #fff; border: 2px solid #C9C9D9; color: #555; }
+.p-recruit__bubbles:not(.p-recruit__bubbles--worry) li::after { content: ""; position: absolute; left: 50%; bottom: -14px; margin-left: -10px; border: 10px solid transparent; border-top: 8px solid #EEEEF8; border-bottom: 0; }
+/* 未経験でも大丈夫：理由カードには矢印を出さない */
+.p-recruit__steps--reasons .p-recruit__step + .p-recruit__step::before { display: none; }
+/* 葬儀の仕事って、つらくない？：チェックリスト */
+.p-recruit__checks { max-width: 800px; margin-left: auto; margin-right: auto; padding: 34px 44px; background: #fff; border-radius: 30px; box-shadow: 0 3px 6px rgba(0,0,0,.16); }
+.p-recruit__checks li { position: relative; padding-left: 36px; font-size: 16px; line-height: 1.9; }
+.p-recruit__checks li + li { margin-top: 14px; }
+.p-recruit__checks li::before { content: "✔"; position: absolute; left: 0; top: 0; width: 24px; height: 24px; margin-top: 3px; border-radius: 50%; background: #5D5FAC; color: #fff; font-size: 13px; line-height: 24px; text-align: center; }
+@media (max-width: 767px) {
+  .p-recruit__bubbles { flex-direction: column; align-items: center; gap: 20px; }
+  .p-recruit__bubbles li { width: 100%; max-width: 320px; padding: 16px 14px; font-size: 15px; border-radius: 18px; }
+  .p-recruit__bubbles li br { display: none; }
+  .p-recruit__steps--reasons .p-recruit__step + .p-recruit__step::before { display: none; }
+  .p-recruit__checks { padding: 22px 18px; border-radius: 20px; }
+  .p-recruit__checks li { padding-left: 30px; font-size: 13px; }
+  .p-recruit__checks li::before { width: 20px; height: 20px; line-height: 20px; font-size: 11px; margin-top: 2px; }
+}
+/* 生花店：「4名とも、お花の経験なしで始めました。」の色付きの帯（画面の左右いっぱい） */
+.p-recruit__band { padding: 40px 20px; background: linear-gradient(90deg, #5D5FAC 0%, #8082D5 100%); color: #fff; text-align: center; }
+.p-recruit__band small { display: block; font-size: 13px; letter-spacing: 1px; color: rgba(255,255,255,.85); }
+.p-recruit__band strong { display: block; margin-top: 8px; font-family: YuMincho; font-size: 28px; line-height: 1.6; }
+@media (max-width: 767px) {
+  .p-recruit__band { padding: 24px 16px; }
+  .p-recruit__band small { font-size: 11px; }
+  .p-recruit__band strong { font-size: 18px; }
+}
+
+/* 葬儀：1日の流れ（PCで各行が1行に収まるよう左右の余白を詰める） */
+@media (min-width: 768px) {
+  .p-recruit__days:not(.p-recruit__days--single) .p-recruit__dayList { padding-left: 22px; padding-right: 22px; }
+  .p-recruit__days:not(.p-recruit__days--single) .p-recruit__dayList li { gap: 14px; }
+}
+@media (max-width: 767px) {
+  .p-recruit__days:not(.p-recruit__days--single) .p-recruit__dayList { padding-left: 14px; padding-right: 14px; }
+  .p-recruit__days:not(.p-recruit__days--single) .p-recruit__dayList li { gap: 10px; }
+}
+
+/* 葬儀：働きながら身につくこと（文字を大きく、箱を中身の幅に） */
+.p-recruit__checks--growth { width: fit-content; max-width: 100%; padding: 40px 64px; }
+.p-recruit__checks--growth li { padding-left: 44px; font-size: 20px; line-height: 1.7; }
+.p-recruit__checks--growth li + li { margin-top: 18px; }
+.p-recruit__checks--growth li::before { width: 30px; height: 30px; line-height: 30px; font-size: 15px; margin-top: 2px; }
+@media (max-width: 767px) {
+  .p-recruit__checks--growth { width: auto; padding: 24px 22px; }
+  .p-recruit__checks--growth li { padding-left: 34px; font-size: 15px; }
+  .p-recruit__checks--growth li + li { margin-top: 12px; }
+  .p-recruit__checks--growth li::before { width: 22px; height: 22px; line-height: 22px; font-size: 12px; margin-top: 2px; }
+}
+.p-recruit__growth { display: flex; align-items: center; gap: 50px; max-width: 1000px; margin-left: auto; margin-right: auto; }
+.p-recruit__growthBody { flex: 1; }
+.p-recruit__growthBody h3 { font-family: YuMincho; font-size: 26px; line-height: 1.6; }
+.p-recruit__growthBody p { margin-top: 16px; font-size: 15px; line-height: 2; }
+.p-recruit__growth .p-recruit__checks--growth { flex-shrink: 0; margin: 0; }
+@media (max-width: 767px) {
+  .p-recruit__growth { flex-direction: column; align-items: stretch; gap: 24px; }
+  .p-recruit__growthBody h3 { font-size: 19px; text-align: center; }
+  .p-recruit__growthBody p { font-size: 13px; margin-top: 12px; }
+}
+
+/* 葬儀：1日の流れ（1枚だけなので横に広げる） */
+.p-recruit__days--wide { max-width: 800px; }
+.p-recruit__days--wide .p-recruit__dayList { padding-left: 50px; padding-right: 50px; }
+@media (max-width: 767px) { .p-recruit__days--wide .p-recruit__dayList { padding-left: 18px; padding-right: 18px; } }
+
+/* 募集要項：箇条書き */
+.p-recruit__bullets { list-style: none; margin: 0 0 6px; padding: 0; }
+.p-recruit__bullets li { position: relative; padding-left: 1.1em; }
+.p-recruit__bullets li::before { content: ""; position: absolute; left: 0; top: .8em; width: 6px; height: 6px; border-radius: 50%; background: #5D5FAC; }
